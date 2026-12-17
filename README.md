@@ -68,6 +68,14 @@ Your workspace edits persist. The sample dataset is not a live company feed.
 | **Reporting and alerts** | Filtered CSV exports, printable reports, warehouse comparisons, stock alerts, overdue orders, and read status |
 | **Workspace** | Persistent profile preferences, per-user data isolation, light/dark themes, and responsive layouts |
 
+### Find records and review changes
+
+Use **Search workspace** in the top bar, or **Ctrl/Cmd + K**, to find pages, active products by name/SKU, suppliers, purchase orders, and saved scenarios. Use the arrow keys and Enter to open a result. Product results open the editor; supplier and order results show the matching record.
+
+**Activity history** in the sidebar records new saved changes with the authenticated account name/email, timestamp, workspace revision, and expandable before/after field values. Filter by action or search for a person or record. Receipt events include the associated inventory and supplier updates. Existing records remain compatible; changes before this feature was introduced are not reconstructed.
+
+Events are stored with the workspace aggregate in the same revision-checked database write. This is operational history, not a separate tamper-evident compliance archive; database administrators can still modify stored records. Large-scale audit retention should move to a dedicated, paginated event store as the product grows.
+
 ## The feature to try first: supply shock simulation
 
 Suppose you have **1,000 units** in stock, sell **50 units per day**, and normally replenish in **7 days**. What happens if the supplier is **15 days late** and demand rises **30%**?
@@ -232,6 +240,10 @@ Seasonal forecasting, ERP connections, and subscription billing follow evidence 
 
 The live application runs on Sites with a Cloudflare Worker and D1. Its hosting configuration is tracked in [`.openai/hosting.json`](.openai/hosting.json). The repository is not a drop-in Vercel deployment: a migration would require adapting persistence and authentication. GitHub source updates do not automatically update the Sites deployment.
 
+### Deploy to your own Cloudflare account
+
+See [Cloudflare deployment instructions](docs/CLOUDFLARE_DEPLOYMENT.md). Use `pnpm run build:cloudflare` and `pnpm run deploy:cloudflare` to bypass OpenNext auto-detection. The standalone deployment uses Google sign-in and D1-backed sessions; configure the Google runtime secret and registered callback as documented. Existing Sites workspaces remain separate.
+
 For a bug report, include the affected screen, reproduction steps, expected behavior, and a redacted screenshot where useful. For a change to calculation logic, include a worked example and a test. Read the [contributing notes](CONTRIBUTING.md) before opening a pull request.
 
 ## Credits
@@ -239,15 +251,3 @@ For a bug report, include the affected screen, reproduction steps, expected beha
 Built by [Achyuth PV](https://github.com/Achyuth777). The visual direction draws on [Flash — Logistics Branding](https://www.behance.net/gallery/236559247/Flash-Logistics-Branding); SupplyLens uses its own branding and interface illustration. Third-party code retains its accompanying license notices.
 
 No project-wide open-source license has been selected. Repository visibility does not grant a general license to reuse the application; contact the maintainer about permissions.
-
-### Find records and review changes
-
-Use **Search workspace** in the top bar, or **Ctrl/Cmd + K**, to find pages, active products by name/SKU, suppliers, purchase orders, and saved scenarios. Use the arrow keys and Enter to open a result. Product results open the editor; supplier and order results show the matching record.
-
-**Activity history** in the sidebar records new saved changes with the authenticated account name/email, timestamp, workspace revision, and expandable before/after field values. Filter by action or search for a person or record. Receipt events include the associated inventory and supplier updates. Existing records remain compatible; changes before this feature was introduced are not reconstructed.
-
-Events are stored with the workspace aggregate in the same revision-checked database write. This is operational history, not a separate tamper-evident compliance archive; database administrators can still modify stored records. Large-scale audit retention should move to a dedicated, paginated event store as the product grows.
-
-### Deploy to your own Cloudflare account
-
-See [Cloudflare deployment instructions](docs/CLOUDFLARE_DEPLOYMENT.md). Use `pnpm run build:cloudflare` and `pnpm run deploy:cloudflare` to bypass OpenNext auto-detection. The standalone deployment uses Google sign-in and D1-backed sessions; configure the Google runtime secret and registered callback as documented. Existing Sites workspaces remain separate.
