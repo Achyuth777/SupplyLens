@@ -195,7 +195,8 @@ No external AI API key is required. See [`.env.example`](.env.example) for confi
 | Command | Purpose |
 | :--- | :--- |
 | `pnpm dev` | Start the local development server |
-| `pnpm test` | Run the nine domain/workflow tests |
+| `pnpm test` | Run the 14 domain/workflow tests |
+| `pnpm run test:auth` | Run the 8 Google sign-in and session tests (stubbed Google responses) |
 | `pnpm exec tsc --noEmit` | Check TypeScript |
 | `pnpm build` | Build the Worker application |
 | `pnpm start` | Run the built Worker locally; does not simulate sign-in |
@@ -203,9 +204,9 @@ No external AI API key is required. See [`.env.example`](.env.example) for confi
 
 ## Verification
 
-The test suite covers constant-series forecasting, the worked simulation above, incoming-supply adjustments, purchase receipt effects, invalid stock/SKU rejection, sales-history updates, duplicate reorder protection, supplier performance, and opening-balance consistency.
+The test suite covers constant-series forecasting, the worked simulation above, incoming-supply adjustments, purchase receipt effects, invalid stock/SKU rejection, sales-history updates, duplicate reorder protection, supplier performance, opening-balance consistency, activity history, and workspace search.
 
-**Verified:** nine domain/workflow tests; TypeScript check; production build. The latest theme update also passed primary text-color contrast checks.
+**Verified:** 14 domain/workflow tests and 8 auth tests; TypeScript check; production build. The latest theme update also passed primary text-color contrast checks. The auth tests use stubbed Google responses and are not a live login check.
 
 **Still to verify:** browser workflows, accessibility across assistive technologies, hosted database integration under concurrent load, and full standalone setup. Build success is not treated as evidence of those checks.
 
