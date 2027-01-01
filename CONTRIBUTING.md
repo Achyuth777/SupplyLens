@@ -1,6 +1,6 @@
 # Contributing to SupplyLens
 
-Start with the README's setup and current-release limitations. The application uses a Worker runtime, D1 storage and platform-owned authentication; do not assume a conventional Node/PostgreSQL deployment.
+Start with the README's setup and current-release limitations. The application uses a Worker runtime, D1 storage and platform-owned authentication (ChatGPT sign-in on Sites, or Google sign-in with D1 sessions on the standalone Cloudflare build); do not assume a conventional Node/PostgreSQL deployment.
 
 ## Propose a change
 
@@ -10,6 +10,8 @@ Open an issue describing the user problem and the expected behavior. Keep change
 
 - Run `pnpm test` and `pnpm exec tsc --noEmit`.
 - Run `pnpm build` if application code or configuration changes.
+- Run `pnpm run test:auth` if sign-in, session or OAuth code changes. These tests use stubbed Google responses and are not a live login check.
+- Run `pnpm run build:cloudflare` if the standalone Cloudflare deployment path changes. See [docs/CLOUDFLARE_DEPLOYMENT.md](docs/CLOUDFLARE_DEPLOYMENT.md).
 - Include a worked numerical example for forecast, reorder or simulation changes.
 - Check light and dark themes for interface changes; state which browser checks you completed.
 - Preserve authentication, per-owner scope, revision checks and server validation.
